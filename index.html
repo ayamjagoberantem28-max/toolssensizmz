@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZMZXSENSI INJEKTOR</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #050b05;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background-color: #0b130b;
+            border: 2px solid #148014;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(20, 128, 20, 0.3);
+        }
+
+        /* --- LOGIN SCREEN --- */
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo-area {
+            width: 80px;
+            height: 80px;
+            background-color: #148014;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(20, 128, 20, 0.6);
+        }
+
+        .login-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2ed52e;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #a0cfa0;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #122112;
+            border: 1px solid #1c5c1c;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #2ed52e;
+            box-shadow: 0 0 8px rgba(46, 213, 46, 0.4);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: #148014;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-login:hover {
+            background-color: #1c9c1c;
+        }
+
+        .error-msg {
+            color: #ff4a4a;
+            font-size: 13px;
+            margin-top: 12px;
+            display: none;
+            text-align: center;
+        }
+
+        /* --- MAIN APP SCREEN --- */
+        #main-app {
+            display: none;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .app-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-logo {
+            width: 45px;
+            height: 45px;
+            background-color: #148014;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .app-title h1 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .app-title p {
+            font-size: 12px;
+            color: #88a888;
+        }
+
+        .badge-free {
+            background-color: #148014;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: #1a291a;
+            color: #88a888;
+        }
+
+        .tab-btn.active {
+            background-color: #2ed52e;
+            color: #000;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 13px;
+            color: #2ed52e;
+            margin-bottom: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Feature Cards */
+        .card {
+            background-color: #111f11;
+            border: 1px solid #1a331a;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-header-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .card-icon {
+            font-size: 16px;
+            color: #2ed52e;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 11px;
+            color: #8aa38a;
+            line-height: 1.4;
+        }
+
+        /* Switches Styling */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #253d25;
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2ed52e;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Slider Control Block */
+        .slider-control-block {
+            background-color: #111f11;
+            border: 1px solid #1a331a;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .slider-label {
+            font-size: 11px;
+            color: #8aa38a;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .range-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: #253d25;
+            outline: none;
+            border-radius: 3px;
+            margin-bottom: 8px;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #2ed52e;
+            cursor: pointer;
+        }
+
+        .range-ticks {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2px;
+        }
+
+        .range-ticks span {
+            font-size: 10px;
+            color: #617a61;
+        }
+
+        /* Overlay Layout Items */
+        .overlay-content {
+            display: none;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .color-circle.active {
+            border-color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .d-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 40px);
+            grid-template-rows: repeat(3, 40px);
+            gap: 5px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .d-btn {
+            background-color: #1a331a;
+            border: 1px solid #2ed52e;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .d-btn:active {
+            background-color: #2ed52e;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- LAYAR LOGIN -->
+    <div id="login-screen">
+        <div class="logo-area">Z</div>
+        <div class="login-title">ZMZXSENSI</div>
+        
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Masukkan Username" autocomplete="off">
+        </div>
+        
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Masukkan Password">
+        </div>
+        
+        <button class="btn-login" onclick="checkLogin()">Login</button>
+        <div class="error-msg" id="error-msg">Username atau Password salah!</div>
+    </div>
+
+    <!-- LAYAR UTAMA APLIKASI -->
+    <div id="main-app">
+        <!-- Header -->
+        <div class="header">
+            <div class="app-info">
+                <div class="app-logo">Z</div>
+                <div class="app-title">
+                    <h1>ZMZXSENSI INJEKTOR</h1>
+                    <p>Free Version - V1.0.0</p>
+                </div>
+            </div>
+            <div class="badge-free">Free</div>
+        </div>
+
+        <!-- Tab Navigasi -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-tools" onclick="switchTab('tools')">Tools</button>
+            <button class="tab-btn" id="tab-overlay" onclick="switchTab('overlay')">Overlay</button>
+        </div>
+
+        <!-- ISI TAB TOOLS -->
+        <div id="content-tools" class="tab-content">
+            <div class="section-title">Tools</div>
+            
+            <!-- Headtrick -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-header-inline">
+                        <span class="card-icon">🎯</span>
+                        <div class="card-title">Headtrick</div>
+                    </div>
+                    <div class="card-desc">Mengoptimalkan presisi tembakan pertama agar langsung mengenai titik kepala musuh</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Tweaks Sensivity -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-header-inline">
+                        <span class="card-icon">📱</span>
+                        <div class="card-title">Tweaks Sensivity</div>
+                    </div>
+                    <div class="card-desc">Membantu menyeimbangkan sensitivitas horizontal dan vertikal agar lebih mudah mengarahkan bidikan</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Directed Aiming -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-header-inline">
+                        <span class="card-icon">⚡</span>
+                        <div class="card-title">Directed Aiming</div>
+                    </div>
+                    <div class="card-desc">Mengurangi risiko peluru meleset saat melakukan tembakan cepat</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="section-title" style="margin-top: 20px;">Optimizer</div>
+
+            <!-- Device Optimizer -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-header-inline">
+                        <span class="card-icon">🚀</span>
+                        <div class="card-title">Device Optimizer</div>
+                    </div>
+                    <div class="card-desc">Menstabilkan frame rate (FPS) agar performa game tetap mulus dan bebas patah-patah</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Pointer Speed Switch -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-header-inline">
+                        <span class="card-icon">⚙️</span>
+                        <div class="card-title">Pointer Speed</div>
+                    </div>
+                    <div class="card-desc">Memfokuskan daya prosesor ke aplikasi yang sedang aktif digunakan agar kinerja maksimal</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Pointer Speed Range Slider -->
+            <div class="slider-control-block">
+                <div class="slider-label">Speed pointer untuk memaksimalkan kecepatan respon layar saat melakukan gerakan refleks atau navigasi cepat</div>
+                <input type="range" min="0" max="4" value="1" class="range-slider">
+                <div class="range-ticks">
+                    <span>LV0</span>
+                    <span>LV1</span>
+                    <span>LV2</span>
+                    <span>LV3</span>
+                    <span>LV4</span>
+                </div>
+            </div>
+
+            <!-- Ping Optimizer -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-header-inline">
+                        <span class="card-icon">🌐</span>
+                        <div class="card-title">Ping Optimizer</div>
+                    </div>
+                    <div class="card-desc">Memilih rute atau DNS terbaik untuk jalur lalu lintas internet yang lebih bersih dan lancar</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- ISI TAB OVERLAY -->
+        <div id="content-overlay" class="tab-content overlay-content">
+            <div class="section-title">Crosshair</div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-header-inline">
+                        <span class="card-icon">⊕</span>
+                        <div class="card-title">Crosshair Overlay</div>
+                    </div>
+                    <div class="card-desc">Mengubah bentuk/warna agar penanda selalu terlihat jelas di layar</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="slider-control-block">
+                <div class="slider-label" style="display:flex; justify-content:space-between;">
+                    <span>SIZE</span>
+                    <span style="color:#2ed52e; font-weight:bold;">60%</span>
+                </div>
+                <input type="range" min="10" max="100" value="60" class="range-slider">
+            </div>
+
+            <div class="section-title" style="margin-top: 15px;">Warna</div>
+            <div class="color-palette">
+                <div class="color-circle" style="background-color: #ff3b30;" onclick="selectColor(this)"></div>
+                <div class="color-circle active" style="background-color: #4cd964;" onclick="selectColor(this)"></div>
+                <div class="color-circle" style="background-color: #ffcc00;" onclick="selectColor(this)"></div>
+                <div class="color-circle" style="background-color: #ffffff;" onclick="selectColor(this)"></div>
+                <div class="color-circle" style="background-color: #007aff;" onclick="selectColor(this)"></div>
+            </div>
+
+            <div class="section-title" style="margin-top: 25px; text-align:center;">Position</div>
+            <div class="d-pad">
+                <div></div><div class="d-btn">▲</div><div></div>
+                <div class="d-btn">◀</div><div class="d-btn" style="border-color:#fff;">⊙</div><div class="d-btn">▶</div>
+                <div></div><div class="d-btn">▼</div><div></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function checkLogin() {
+        var user = document.getElementById('username').value;
+        var pass = document.getElementById('password').value;
+        var errorMsg = document.getElementById('error-msg');
+
+        if (user === 'ZMZXSENSI' && pass === 'FREE V1') {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+        } else {
+            errorMsg.style.display = 'block';
+        }
+    }
+
+    function switchTab(tabName) {
+        var btnTools = document.getElementById('tab-tools');
+        var btnOverlay = document.getElementById('tab-overlay');
+        var contentTools = document.getElementById('content-tools');
+        var contentOverlay = document.getElementById('content-overlay');
+
+        if (tabName === 'tools') {
+            btnTools.classList.add('active');
+            btnOverlay.classList.remove('active');
+            contentTools.style.display = 'block';
+            contentOverlay.style.display = 'none';
+        } else {
+            btnTools.classList.remove('active');
+            btnOverlay.classList.add('active');
+            contentTools.style.display = 'none';
+            contentOverlay.style.display = 'block';
+        }
+    }
+
+    function selectColor(element) {
+        var circles = document.getElementsByClassName('color-circle');
+        for (var i = 0; i < circles.length; i++) {
+            circles[i].classList.remove('active');
+        }
+        element.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
